@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<style>
+/* ===== RESET & CHUNG ===== */
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:"Segoe UI", Tahoma, sans-serif;
+    background:linear-gradient(135deg,#eef2f7,#f9fbfd);
+    color:darkred;
+}
+
+/* ===== KHUNG CHUNG ===== */
+.init{
+    margin:20px;
+    padding:20px;
+    background:#ffffff;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===== HEADER ===== */
+.header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    background:skyblue(135deg,#b2ebf2,#e1f5fe);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+    transition:0.4s;
+}
+
+.logo:hover{
+    transform:rotate(5deg) scale(1.08);
+}
+
+.logo img{
+    width:90%;
+    height:90%;
+    object-fit:contain;
+    border-radius:50%;
+}
+
+.title{
+    flex:1;
+    text-align:center;
+    font-size:34px;
+    font-weight:800;
+    background:linear-gradient(90deg,#6a11cb,#2575fc);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+/* ===== MENU ===== */
+nav{
+    margin:0 20px 25px;
+    padding:12px;
+    background:linear-gradient(90deg,#11998e,#38ef7d);
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+}
+
+nav a, .dropbtn{
+    color:#ffffff;
+    padding:10px 18px;
+    border-radius:999px;
+    text-decoration:none;
+    font-size:15px;
+    font-weight:600;
+    background:rgba(255,255,255,0.15);
+    border:none;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav a:hover, .dropbtn:hover{
+    background:#ffffff;
+    color:#11998e;
+    transform:translateY(-2px);
+}
+
+/* ===== DROPDOWN ===== */
+.dropdown{
+    position:relative;
+}
+
+.dropdown-content{
+    display:none;
+    position:absolute;
+    top:45px;
+    left:0;
+    background:#ffffff;
+    min-width:180px;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    overflow:hidden;
+    z-index:20;
+}
+
+.dropdown-content a{
+    display:block;
+    padding:12px 16px;
+    color:#333;
+    font-weight:500;
+}
+
+.dropdown-content a:hover{
+    background:#f1f5f9;
+    color:#11998e;
+}
+
+.dropdown:hover .dropdown-content{
+    display:block;
+}
+
+/* ===== MAIN ===== */
+.main{
+    margin:20px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+}
+
+.box{
+    background:linear-gradient(180deg,#ffffff,#f8fafc);
+    padding:22px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.box:hover{
+    transform:translateY(-4px);
+    box-shadow:0 14px 35px rgba(0,0,0,0.12);
+}
+
+.box h1{
+    text-align:center;
+    font-size:24px;
+    margin-bottom:12px;
+    color:#2563eb;
+}
+
+.box p{
+    text-align:justify;
+    line-height:1.7;
+    font-size:15.5px;
+}
+
+/* ===== ẢNH ===== */
+.img-center{
+    width:75%;
+    display:block;
+    margin:14px auto;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+.img-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:10px;
+}
+
+.img-grid img{
+    width:100%;
+    border-radius:14px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ===== MEDIA ===== */
+audio, video{
+    display:block;
+    margin:12px auto;
+}
+
+video{
+    width:100%;
+    max-width:520px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* ===== FORM ===== */
+.form-area{
+    background:linear-gradient(135deg,#e0f2fe,#f0f9ff);
+}
+
+.form-area h2{
+    margin-bottom:15px;
+    color:#0f172a;
+}
+
+.form-area form{
+    max-width:620px;
+    margin:auto;
+    font-size:16px;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px 14px;
+    border-radius:12px;
+    border:1px solid #cbd5f5;
+    font-size:15px;
+    outline:none;
+    transition:0.3s;
+}
+
+input:focus, textarea:focus{
+    border-color:#2563eb;
+    box-shadow:0 0 0 3px rgba(37,99,235,0.2);
+}
+
+button{
+    background:linear-gradient(90deg,#2563eb,#1d4ed8);
+    color:white;
+    padding:14px;
+    border:none;
+    border-radius:999px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(37,99,235,0.4);
+}
+
+/* ===== FOOTER ===== */
+.footer{
+    text-align:center;
+    font-size:14px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:768px){
+
+    .header{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .title{
+        font-size:22px;
+    }
+
+    .main{
+        grid-template-columns:1fr;
+        margin:12px;
+    }
+
+    .img-center{
+        width:100%;
+    }
+
+    .img-grid{
+        grid-template-columns:1fr;
+    }
+
+    button{
+        width:100%;
+    }
+}
+/* ===== MÀU CHỮ NỘI DUNG ===== */
+
+/* Tiêu đề trong các box */
+.box h1{
+    color:#1e3a8a; /* xanh đậm, học thuật */
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+/* Nội dung đoạn văn */
+.box p{
+    color:#374151; /* xám đậm, dễ đọc */
+    font-size:15.5px;
+}
+
+/* Chú thích ngắn (ví dụ tên bài hát) */
+.box p:first-of-type{
+    color:#475569;
+    font-style:italic;
+}
+
+/* Văn bản chung */
+body{
+    color:#1f2937;
+}
+
+/* Footer chữ dịu mắt hơn */
+.footer{
+    color:#4b5563;
+}
+.box h1::after{
+    content:"";
+    display:block;
+    width:60px;
+    height:3px;
+    background:#2563eb;
+    margin:8px auto 0;
+    border-radius:2px;
+}
+/* ===== MÀU NỀN & ĐIỂM NHẤN NỘI DUNG ===== */
+
+/* Box chung */
+.box{
+    position:relative;
+    overflow:hidden;
+}
+
+/* GIỚI THIỆU */
+.box:nth-child(1){
+    background:linear-gradient(135deg,#e0f2fe,#ffffff);
+    border-left:6px solid #2563eb;
+}
+
+/* HÌNH ẢNH */
+.box:nth-child(2){
+    background:linear-gradient(135deg,#fef9c3,#ffffff);
+    border-left:6px solid #ca8a04;
+}
+
+/* ÂM NHẠC */
+.box:nth-child(3){
+    background:linear-gradient(135deg,#ede9fe,#ffffff);
+    border-left:6px solid #7c3aed;
+}
+
+/* VIDEO */
+.box:nth-child(4){
+    background:skyblue(135deg,#ecfeff,#ffffff);
+    border-left:6px solid #0891b2;
+}
+
+/* Tiêu đề nổi bật hơn */
+.box h1{
+    text-transform:uppercase;
+}
+
+/* Hiệu ứng hover nhẹ */
+.box:hover{
+    transform:translateY(-4px);
+    box-shadow:0 16px 35px rgba(0,0,0,0.12);
+}
+/* ===== TONE ĐỎ – VÀNG TRUYỀN THỐNG ===== */
+
+.box{
+    position:relative;
+    background:linear-gradient(135deg,#fff7e6,#ffffff);
+    border-left:7px solid #9f1d22;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* ===== ICON TRƯỚC TIÊU ĐỀ ===== */
+.box h1{
+    color:#7c0a02;
+    font-weight:800;
+    letter-spacing:1px;
+    position:relative;
+    padding-left:42px;
+}
+
+/* Icon chung */
+.box h1::before{
+    content:"🏛";
+    position:absolute;
+    left:0;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:26px;
+}
+
+/* Icon theo từng mục */
+.box:nth-child(1) h1::before{ content:"📜"; } /* Giới thiệu */
+.box:nth-child(2) h1::before{ content:"🖼️"; } /* Hình ảnh */
+.box:nth-child(3) h1::before{ content:"🎶"; } /* Âm nhạc */
+.box:nth-child(4) h1::before{ content:"🎬"; } /* Video */
+
+/* ===== MÀU NỀN RIÊNG TỪNG PHẦN ===== */
+
+/* Giới thiệu */
+.box:nth-child(1){
+    background:skyblue(135deg,#fff1f2,#ffffff);
+    border-left-color:skyblue;
+}
+
+/* Hình ảnh */
+.box:nth-child(2){
+    background:linear-gradient(135deg,#fef3c7,#ffffff);
+    border-left-color:skyblue;
+}
+
+/* Âm nhạc */
+.box:nth-child(3){
+    background:linear-gradient(135deg,#fdf4ff,#ffffff);
+    border-left-color:skyblue;
+}
+
+/* ===== VIDEO – NỔI BẬT HƠN HẲN ===== */
+.box:nth-child(4){
+    background:skyblue(135deg,#7c0a02,#b91c1c);
+    border-left-color:#facc15;
+    color:skyblue;
+}
+
+/* Tiêu đề video */
+.box:nth-child(4) h1{
+    color:green;
+}
+
+/* Video khung trưng bày */
+.box:nth-child(4) video{
+    border:6px solid #facc15;
+    border-radius:16px;
+    box-shadow:0 12px 35px rgba(0,0,0,0.5);
+}
+
+/* Chữ trong box video */
+.box:nth-child(4) p{
+    color:skyblue;
+}
+
+/* ===== HIỆU ỨNG BẢO TÀNG ===== */
+.box::after{
+    content:"";
+    position:absolute;
+    top:0;
+    right:0;
+    width:80px;
+    height:80px;
+    background:radial-gradient(circle at top right,
+        rgba(255,215,0,0.35),
+        transparent 70%);
+}
+
+/* Hover nhẹ */
+.box:hover{
+    transform:translateY(-4px);
+}
+/* ===== FORM GÓP Ý – BẢO TÀNG ===== */
+.form-area{
+    background:linear-gradient(135deg,#fff7ed,#fffbeb);
+    border:2px solid #b91c1c;
+    position:relative;
+}
+
+.form-area::before{
+    content:"📜 SỔ LƯU BÚT";
+    position:absolute;
+    top:-14px;
+    left:20px;
+    background:#b91c1c;
+    color:seagreen;
+    padding:4px 14px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:14px;
+}
+
+.form-area h2{
+    color:skyblue;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+/* Input & textarea */
+.form-area input,
+.form-area textarea{
+    background:#fffef9;
+    border:2px solid #facc15;
+    border-radius:14px;
+    font-size:16px;
+}
+
+.form-area input:focus,
+.form-area textarea:focus{
+    border-color:skyblue;
+    box-shadow:0 0 0 3px rgba(185,28,28,0.25);
+}
+
+/* Nút gửi */
+.form-area button{
+    background:linear-gradient(90deg,#7c0a02,#b91c1c);
+    color:seagreen;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+.form-area button:hover{
+    box-shadow:0 10px 25px rgba(185,28,28,0.45);
+}
+/* ===== FOOTER – PHONG CÁCH LỊCH SỬ ===== */
+.footer{
+    background:linear-gradient(135deg,#7c0a02,#450a0a);
+    color:seagreen;
+    text-align:center;
+    padding:20px;
+    border-top:4px solid #facc15;
+}
+
+.footer div{
+    margin:8px 0;
+    font-weight:500;
+}
+
+.footer div:first-child{
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+</style>
+</head>
+
+<style type="text/css">
+	.init{margin: 20px; 
+		padding: 10px; 
+		border-style: solid;
+		background-color:lightcyan;
+		border-radius: 0px;
+		font-family: verdana;
+		font-size: 20px;
+	}
+    
+    .header {
+      display: flex;
+      color: red;
+      align-items: center;
+      border-radius: 8px;
+      /*box-shadow: 0 0 8px;*/
+    }
+    .logo {
+      flex: 1;
+      text-align: center;
+    }
+    .logo img {
+      max-height: 120px;
+    }
+    .title {
+      flex: 3;
+      font-size: 30px;
+      font-weight: bold;
+      color: blueviolet;
+      text-align: center;
+    }
+
+	 /* Định dạng cho thanh menu */
+        nav {
+            background-color: seagreen;
+            overflow: hidden;
+            margin: 20px;
+            justify-content: center;
+            display: flex;
+            /*justify-content: space-between; */ /* Giãn đều nhau */
+            /*flex-grow: 1; */
+        }
+            
+
+    /* Định dạng cho các liên kết trong menu */
+        nav a {
+            float: left;
+            display: block;
+            color: yellow;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+        }
+
+    /* Hiệu ứng khi di chuột vào liên kết trong menu */
+        nav a:hover {
+            background-color: yellow;
+            color: red;
+        }
+
+	/* Định dạng menu con */
+        .dropdown {
+            float: left;
+            overflow: hidden;
+        }
+        .dropdown .dropbtn {
+            font-size: 16px;  
+            border: none;
+            outline: none;
+            color: yellow;
+            padding: 14px 16px;
+            background-color: inherit;
+            font-family: inherit;
+            margin: 0;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: lightskyblue;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+        /* CSS link trong menu con */
+        .dropdown-content a {
+            float: none;
+            color: blue;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+        }
+	/* Hiệu ứng khi di chuột vào liên kết trong menu */
+        .dropdown-content a:hover {
+            background-color: #ddd;
+            color: red;
+            background-color: yellow;
+            color: red;
+        }
+		
+	   .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        
+    .main {margin: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      padding: 10px;
+      gap: 20px; /* Giãn khoảng cách giữa các ô */
+    }
+
+    .box {
+      flex: 1 1 calc(50% - 30px);
+      padding: 10px;
+      border: 1px solid;
+      box-sizing: border-box;
+      background-color: lightyellow;
+    }
+
+    /* Chân trang */
+    .footer{color: violet;
+		border-radius: 10px;
+		padding: 20px;
+	}
+	
+    h1{color: blue; font-family: tahoma;}
+</style>
+
+<body>
+
+<div class="init header">
+    <div class="logo">
+        <img src="https://img.meta.com.vn/Data/image/2022/06/22/chu-ky-ten-linh-19.jpg" alt="Logo">
+    </div>
+    <div class="title">ẨM THỰC GIA LAI</div>
+</div>
+
+<!-- MENU -->
+<nav>
+    <a href="https://thptnguyenbinhkhiem.gialai.edu.vn/" target="_blank">Trang chủ</a>
+    <a href="#">Giới thiệu</a>
+
+    <div class="dropdown">
+        <button class="dropbtn">Lựa chọn</button>
+        <div class="dropdown-content">
+            <a href="#">Giới thiệu</a>
+            <a href="#">Hình ảnh tiêu biểu</a>
+            <a href="#">Âm nhạc</a>
+            <a href="#">Video giới thiệu</a>
+        </div>
+    </div>
+
+    <a href="#">Liên hệ</a>
+    <a href='Thanhvien.html' target='_blank'>Về chúng tôi</a>
+    <a href="https://ngoccs.edu.vn" target="_blank">Người hướng dẫn</a>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+    <div class="box">
+        <h1>GIỚI THIỆU CHUNG</h1>
+        <img src="D:\NHƯ Ý TRAN 12A1\du-lich-am-thuc-gia-lai-dia-chi-cac-quan-ngon-noi-tieng-gzim4.jpg">
+        <p>
+            Nhắc đến ẩm thực Tây Nguyên, người ta vẫn luôn nghĩ đến gà nướng, cơm lam, rượu cần. Nhưng với ẩm thực Gia Lai không chỉ dừng lại ở đó mà sẽ mang lại nhiều hấp dẫn bởi sự phong phú, đặc sắc của những món ăn từ nhà hàng sang trọng cho đến ẩm thực đường phố tạo nên nét riêng của vùng đất bazan đầy nắng và gió này. Ẩm thực Gia Lai mang đậm bản sắc Tây Nguyên với hương vị hoang dã, mộc mạc nhưng vô cùng đậm đà, nổi bật là các món sử dụng nguyên liệu núi rừng, gia vị cay nồng và đặc sản độc đáo. Các món ăn tiêu biểu như phở khô, bún mắm cua, gà nướng cơm lam và muối kiến vàng tạo nên nét quyến rũ riêng.
+        </p>
+    </div>
+
+    <div class="box">
+        <h1>HÌNH ẢNH TIÊU BIỂU</h1>
+        <div class="img-grid">
+            <img src="D:\NHƯ Ý TRAN 12A1\pho-kho-gia-lai.jpg">
+            <img src="D:\NHƯ Ý TRAN 12A1\T3_comlamganuong.jpg">
+            <img src="D:\NHƯ Ý TRAN 12A1\dac-san-gia-lai.jpg">
+            <img src="D:\NHƯ Ý TRAN 12A1\am-thuc-gia-lai-ivivu-11.jpg">
+        </div>
+        <p>
+            Ẩm thực Gia Lai đậm đà hương vị núi rừng với các đặc sản trứ danh, tạo nên sức hấp dẫn khó quên.
+        </p>
+    </div>
+
+    <div class="box">
+        <h1>ÂM NHẠC TRUYỀN THỐNG</h1>
+        <p> VIỆT NAM QUÊ TÔI YÊU </p>
+        <audio src="nhac.mp3" controls>
+        </audio>
+        <p>
+           “Gia Lai Quê Tôi” là ca khúc trữ tình đậm chất Tây Nguyên, ca ngợi vẻ đẹp thiên nhiên hùng vĩ và con người Gia Lai chân thành, mộc mạc.
+        </p>
+    </div>
+
+    <div class="box">
+        <h1>VIDEO GIỚI THIỆU</h1>
+        <p> Ẩm thực hấp dẫn tại Gia Lai</p>
+        <video src="download.mp4" controls>
+        
+        </video>
+    </div>
+
+</div>
+
+<!-- FORM -->
+<div class="init form-area">
+    <h2>📩 FORM LIÊN HỆ</h2>
+    <form>
+        <h2 style="color:seagreen; text-align:center;">
+    📋 Góp ý cho dự án “ẨM THỰC GIA LAI”
+        </h2>
+        <label>Họ và tên:</label>
+        <input type="text">
+
+        <label>Lớp:</label>
+        <input type="text">
+
+        <label>Email:</label>
+        <input type="email">
+
+        <label>Góp ý:</label>
+        <textarea rows="5"></textarea>
+
+        <button type="submit">👉 Gửi góp ý</button>
+    </form>
+</div>
+    </form>
+</div>
+<!-- FOOTER -->
+<div class="init footer">
+    
+
+	<div class="init footer"> 
+		<div style="color: red;"> ©️ TÁC GIẢ: Trần Thị Như Ý 💗 </div>
+		<div style="color: blue;"> 📧 Địa chỉ: Lớp 12A1 - THPT số 2 NBK - Gia Lai </div>
+        <div style="color: violet;"> 📧 Email: nhuytran235335@gmail.com </div>
+
+	</div>
+</body>
+</html>
